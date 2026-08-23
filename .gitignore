@@ -1,0 +1,18 @@
+# Xcode / Swift Package Manager
+.build/
+.swiftpm/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store
+*.dSYM
+
+# Built app bundle
+PersonalPomodoro.app/
+
+# IDE
+.vscode/
+.idea/
