@@ -2,7 +2,16 @@
 
 A native, lightweight macOS Menu Bar Pomodoro timer built with Swift and SwiftUI. Designed for frictionless focus, disciplined snoozing with penalties, and restorative break micro-tasks.
 
----
+![Demo — timer, penalty, stats, and settings](screenshots/demo.gif)
+
+| Timer Idle | Session Active | Penalty Triggered |
+|:---:|:---:|:---:|
+| ![Timer at 25:00](screenshots/timer-idle.png) | ![Timer at 21:15](screenshots/timer-running.png) | ![Penalty with physical challenge](screenshots/timer-penalty.png) |
+
+| Stats Dashboard | Settings |
+|:---:|:---:|
+| ![Today's productivity](screenshots/stats-dashboard.png) | ![Preferences panel](screenshots/settings-preferences.png) |
+
 
 ## ⚡ Quick Start
 

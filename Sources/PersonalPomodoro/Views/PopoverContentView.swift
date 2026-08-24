@@ -20,10 +20,13 @@ public enum MainTab: String, CaseIterable, Identifiable {
 
 public struct PopoverContentView: View {
     @ObservedObject var timer: TimerManager
-    @State private var selectedTab: MainTab = .timer
+    @State private var selectedTab: MainTab
+    private let viewHeight: CGFloat
     
-    public init(timer: TimerManager) {
+    public init(timer: TimerManager, initialTab: MainTab = .timer, demoHeight: CGFloat? = nil) {
         self.timer = timer
+        self._selectedTab = State(initialValue: initialTab)
+        self.viewHeight = demoHeight ?? 550
     }
     
     public var body: some View {
@@ -105,7 +108,7 @@ public struct PopoverContentView: View {
                 .padding(14)
             }
         }
-        .frame(width: 330, height: 550)
+        .frame(width: 330, height: viewHeight)
         .background(Color(NSColor.windowBackgroundColor))
     }
 }

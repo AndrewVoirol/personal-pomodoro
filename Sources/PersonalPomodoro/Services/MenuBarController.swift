@@ -9,9 +9,13 @@ public class MenuBarController: NSObject, ObservableObject {
     private var timerManager: TimerManager
     private var cancellables = Set<AnyCancellable>()
     private var eventMonitor: Any?
+    private let initialTab: MainTab
+    private let demoHeight: CGFloat?
     
-    public init(timerManager: TimerManager) {
+    public init(timerManager: TimerManager, initialTab: MainTab = .timer, demoHeight: CGFloat? = nil) {
         self.timerManager = timerManager
+        self.initialTab = initialTab
+        self.demoHeight = demoHeight
         super.init()
         
         setupStatusItem()
@@ -38,11 +42,12 @@ public class MenuBarController: NSObject, ObservableObject {
     
     private func setupPopover() {
         popover = NSPopover()
-        popover.contentSize = NSSize(width: 330, height: 550)
+        let height = demoHeight ?? 550
+        popover.contentSize = NSSize(width: 330, height: height)
         popover.behavior = .transient
         popover.animates = true
         
-        let contentView = PopoverContentView(timer: timerManager)
+        let contentView = PopoverContentView(timer: timerManager, initialTab: initialTab, demoHeight: demoHeight)
         let hostingController = NSHostingController(rootView: contentView)
         popover.contentViewController = hostingController
     }
